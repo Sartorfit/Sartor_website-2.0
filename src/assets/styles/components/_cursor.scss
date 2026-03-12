@@ -1,0 +1,31 @@
+.cursor {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid #e2502c;
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.1s ease-out;
+  transform: translate(-50%, -50%);
+  
+  &.expand {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: rgba(226, 80, 44, 0.2);
+  }
+  
+  &.click {
+    transform: translate(-50%, -50%) scale(0.8);
+    background-color: rgba(226, 80, 44, 0.3);
+  }
+}
+
+// Ensure no default cursor appears
+* {
+  cursor: none !important;
+}
+
+a, button, .btn, .card, .service-item, .member-item {
+  cursor: none !important;
+}

@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Playfair';
+  src: url('/gallery/fonts/PlayfairDisplay-Regular.woff') format('woff'),
+       url('/gallery/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Playfair-b';
+  src: url('/gallery/fonts/PlayfairDisplay-SemiBoldItalic.woff') format('woff'),
+       url('/gallery/fonts/PlayfairDisplay-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Raleway';
+  src: url('/gallery/fonts/Raleway-VariableFont_wght.woff') format('woff'),
+       url('/gallery/fonts/Raleway-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto-Regular';
+  src: url('/gallery/fonts/Roboto-Regular.woff') format('woff'),
+       url('/gallery/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}

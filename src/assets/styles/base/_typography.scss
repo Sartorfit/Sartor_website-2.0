@@ -1,0 +1,59 @@
+// Temporarily comment out all @font-face declarations
+// @font-face {
+//   font-family: 'Playfair';
+//   src: url('/gallery/fonts/PlayfairDisplay-Regular.woff') format('woff'),
+//        url('/gallery/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+//   font-weight: normal;
+//   font-style: normal;
+// }
+
+// @font-face {
+//   font-family: 'Playfair-b';
+//   src: url('/gallery/fonts/PlayfairDisplay-SemiBoldItalic.woff') format('woff'),
+//        url('/gallery/fonts/PlayfairDisplay-SemiBoldItalic.ttf') format('truetype');
+//   font-weight: 600;
+//   font-style: italic;
+// }
+
+// @font-face {
+//   font-family: 'Raleway';
+//   src: url('/gallery/fonts/Raleway-VariableFont_wght.woff') format('woff'),
+//        url('/gallery/fonts/Raleway-VariableFont_wght.ttf') format('truetype');
+//   font-weight: 100 900;
+//   font-style: normal;
+// }
+
+// @font-face {
+//   font-family: 'Roboto-Regular';
+//   src: url('/gallery/fonts/Roboto-Regular.woff') format('woff'),
+//        url('/gallery/fonts/Roboto-Regular.ttf') format('truetype');
+//   font-weight: normal;
+//   font-style: normal;
+// }
+
+// Use system fonts as fallback
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 400;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+h1 {
+  font-size: 70px;
+  color: #e2502c;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 45px;
+}
+
+p {
+  font-size: 16px;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  color: #ffffff;
+  line-height: 26px;
+  margin: 0 0 15px;
+}

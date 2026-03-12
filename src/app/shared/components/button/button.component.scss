@@ -1,0 +1,172 @@
+@use 'sass:color';
+@import '../../../../assets/styles/base/variables';
+
+/* Button Three Style (Orange outline) */
+.btn-three {
+  color: $accent;
+  transition: all 0.5s;
+  position: relative;
+  display: inline-block;
+  padding: 12px 30px;
+  background: transparent;
+  border: none;
+  cursor: none;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: rgba(255,255,255,0.1);
+    transition: all 0.3s;
+  }
+
+  &:hover::before {
+    opacity: 0;
+    transform: scale(0.5,0.5);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0;
+    transition: all 0.3s;
+    border: 1px solid rgba(255,255,255,0.5);
+    transform: scale(1.2,1.2);
+  }
+
+  &:hover::after {
+    opacity: 1;
+    transform: scale(1,1);
+  }
+
+  span {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Button Five Style (White for Home menu) */
+.btn-five {
+  color: $white;
+  transition: all 0.5s;
+  position: relative;
+  display: inline-block;
+  padding: 12px 30px;
+  background: transparent;
+  border: none;
+  cursor: none;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: rgba(255,255,255,0.1);
+    transition: all 0.3s;
+  }
+
+  &:hover::before {
+    opacity: 0;
+    transform: scale(0.5,0.5);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0;
+    transition: all 0.3s;
+    border: 1px solid rgba(255,255,255,0.5);
+    transform: scale(1.2,1.2);
+  }
+
+  &:hover::after {
+    opacity: 1;
+    transform: scale(1,1);
+  }
+
+  span {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Primary Button */
+.primary-btn {
+  font-size: 16px;
+  color: $white;
+  background: $accent;
+  display: inline-block;
+  font-weight: 700;
+  padding: 12px 30px 10px;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: color.adjust($accent, $lightness: 10%);
+    transform: translateY(-2px);
+  }
+}
+
+/* BT Class (for compatibility) */
+.bt {
+  display: inline-block;
+  font-weight: 400;
+  color: $white;
+  text-align: center;
+  vertical-align: middle;
+  cursor: none;
+  user-select: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  padding: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-radius: .25rem;
+  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+/* Button wrapper classes */
+.button-wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.button-wrapper1 {
+  text-align: center;
+}
+
+.buttonicon0 {
+  margin-top: 20px;
+  margin-right: 396px;
+}
+
+.buttonic {
+  margin-top: -38px;
+  margin-left: 200px;
+}

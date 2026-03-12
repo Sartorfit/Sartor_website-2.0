@@ -1,0 +1,178 @@
+.card-deck-grid {
+  --relation: 1;
+  display: flex;
+  background-color: #191919;
+  padding: 40px 0 40px 40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  justify-content: center;
+  gap: 20px;
+  min-height: 550px;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #434343;
+    border-radius: 50px;
+  }
+
+  > .card {
+    position: relative;
+    width: calc(350px * var(--relation));
+    min-width: calc(350px * var(--relation));
+    height: calc(500px * var(--relation));
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    
+    &:hover {
+      z-index: 10;
+    }
+  }
+}
+
+.flip-box {
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+
+  &-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    border-radius: 10px;
+    box-shadow: calc(-48px * var(--relation)) 0 calc(60px * var(--relation)) calc(-22px * var(--relation)) rgba(0,0,0,0.8);
+    // transition is set inline via JS
+  }
+
+  &-front,
+  &-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  &-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #222, #111);
+  }
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  color: white;
+
+  .brand-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 3px solid #e2502c;
+    object-fit: cover;
+  }
+
+  .brand-name {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #e2502c;
+  }
+
+  .brand-collection {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+
+  .brand-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #e2502c;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+
+    &:hover {
+      background: #ff6b3d;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.brand-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px 0;
+
+  .social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+
+    &:hover {
+      transform: translateY(-3px);
+      background: #e2502c;
+    }
+
+    &.instagram:hover { background: #e4405f; }
+    &.twitter:hover { background: #1da1f2; }
+    &.facebook:hover { background: #3b5998; }
+    &.pinterest:hover { background: #bd081c; }
+    &.tiktok:hover { background: #000; }
+    &.website:hover { background: #666; }
+  }
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .card-deck-grid { --relation: 0.9; }
+}
+
+@media (max-width: 992px) {
+  .card-deck-grid { --relation: 0.8; }
+}
+
+@media (max-width: 768px) {
+  .card-deck-grid { --relation: 0.75; }
+}
+
+@media (max-width: 600px) {
+  .card-deck-grid { --relation: 0.7; }
+}
+
+@media (max-width: 400px) {
+  .card-deck-grid { --relation: 0.6; }
+}
+
