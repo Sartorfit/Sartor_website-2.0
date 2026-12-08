@@ -31,12 +31,13 @@ export class App extends BaseComponent {
     const headerEl = this.header.render();
     const footerEl = this.footer.render();
 
-    // Create the base structure
-    this.element.innerHTML = `
-      ${headerEl.outerHTML}
-      <main class="main-content"></main>
-      ${footerEl.outerHTML}
-    `;
+    // Mount live elements (NOT outerHTML) so listeners survive.
+    this.element.innerHTML = '';
+    this.element.appendChild(headerEl);
+    const main = document.createElement('main');
+    main.className = 'main-content';
+    this.element.appendChild(main);
+    this.element.appendChild(footerEl);
 
     // Load the appropriate page based on current URL
     await this.loadPage(window.location.pathname);
@@ -56,22 +57,62 @@ export class App extends BaseComponent {
     const mainContent = this.element.querySelector('.main-content');
     if (!mainContent) return;
 
-    // Find the matching route
-    const route = routes.find(r => r.path === path) || routes.find(r => r.path === '/');
+    // Find the matching route. Exact match first, then parameterized.
+    let route = routes.find(r => r.path === path);
+    let routeParams: Record<string, string> = {};
+
+    if (!route) {
+      for (const r of routes) {
+        const m = this.matchParameterized(r.path, path);
+        if (m) {
+          route = r;
+          routeParams = m;
+          break;
+        }
+      }
+    }
+    if (!route) route = routes.find(r => r.path === '/');
     
     if (!route) {
       console.error('No route found for path:', path);
       return;
     }
 
-    // Create new page instance
+    // Create new page instance, passing route params when the page accepts them
     this.currentPage = new route.page();
-    
+    if (Object.keys(routeParams).length > 0) {
+      (this.currentPage as any).routeParams = routeParams;
+    }
+
     // Render the page
     const pageEl = await this.currentPage.render();
-    
-    // Update the main content
-    mainContent.innerHTML = pageEl.outerHTML;
+
+    // Mount the live element (NOT outerHTML) so event listeners and
+    // element references captured during render() stay intact.
+    mainContent.innerHTML = '';
+    mainContent.appendChild(pageEl);
+
+    // Update the menu active state for the new path
+    this.header.refresh();
+  }
+
+  private matchParameterized(
+    pattern: string, path: string,
+  ): Record<string, string> | null {
+    const patternSegs = pattern.split('/').filter(Boolean);
+    const pathSegs = path.split('/').filter(Boolean);
+    if (patternSegs.length !== pathSegs.length) return null;
+    const params: Record<string, string> = {};
+    for (let i = 0; i < patternSegs.length; i++) {
+      const p = patternSegs[i];
+      const s = pathSegs[i];
+      if (p.startsWith(':')) {
+        params[p.slice(1)] = decodeURIComponent(s);
+      } else if (p !== s) {
+        return null;
+      }
+    }
+    return params;
   }
 
   private setupNavigation(): void {

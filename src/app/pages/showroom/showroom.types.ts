@@ -5,6 +5,9 @@ export interface ShowroomImage {
   brandName: string;
   brandSlug: string;
   collection?: string;
+  price?: number;
+  storeUrl?: string;
+  instagram?: string;
   likes: number;
   shares: number;
   views: number;

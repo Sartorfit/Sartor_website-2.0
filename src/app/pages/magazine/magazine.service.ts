@@ -24,7 +24,7 @@ export class MagazineService {
         edition: 'Spring/Summer 2025',
         coverImage: '/magazine/images/covers/rose-edition.png',
         pdfUrl: '/magazine/pdf/rose-edition.pdf',
-        description: 'A celebration of Black-Afro inspired fashion and culture, as envisioned through Sartor\'s innovative lens. This inaugural issue unfolds stories of artistry, heritage, and inclusivity, weaving together narratives of cultural pride with modern sustainability and technology-driven fashion.',
+        description: 'A celebration of made-to-measure fashion, as envisioned through Sartor\'s innovative lens. This inaugural issue unfolds stories of artistry, craftsmanship, and timeless style, weaving together narratives of sartorial excellence with modern sustainability and technology-driven design.',
         publishDate: '2025-03-15',
         shelfType: 'wood',
         pages: 48,
@@ -34,22 +34,22 @@ export class MagazineService {
         id: 'heritage-issue',
         title: 'HERITAGE ISSUE',
         edition: 'Winter 2024',
-        coverImage: '/magazine/images/covers/heritage-issue.png',
+        coverImage: '',
         pdfUrl: '/magazine/pdf/heritage.pdf',
-        description: 'Exploring the rich tapestry of African heritage in modern fashion. From traditional textiles to contemporary designs, discover how the past influences the future of Black fashion.',
+        description: 'Exploring the heritage of the tailoring tradition in modern fashion. From classic bespoke craftsmanship to contemporary designs, discover how the past influences the future of made-to-measure.',
         publishDate: '2024-12-10',
         shelfType: 'wood',
         pages: 52
       },
-      
+
       // Glass shelf (middle) - Featured Issues
       {
         id: 'street-style',
         title: 'STREET STYLE',
         edition: 'Fall 2024',
-        coverImage: '/magazine/images/covers/street-style.png',
+        coverImage: '',
         pdfUrl: '/magazine/pdf/street-style.pdf',
-        description: 'Urban fashion meets African aesthetics. A deep dive into how street culture is being transformed by Black designers across the globe.',
+        description: 'Urban fashion meets made-to-measure tailoring. A deep dive into how street culture is being transformed by independent designers.',
         publishDate: '2024-09-22',
         shelfType: 'glass',
         pages: 44
@@ -58,22 +58,22 @@ export class MagazineService {
         id: 'luxury-edit',
         title: 'LUXURY EDIT',
         edition: 'Summer 2024',
-        coverImage: '/magazine/images/covers/luxury-edit.png',
+        coverImage: '',
         pdfUrl: '/magazine/pdf/luxury.pdf',
-        description: 'The finest in Black-owned luxury fashion. From haute couture to exclusive accessories, discover the brands redefining luxury.',
+        description: 'The finest in made-to-measure luxury fashion. From bespoke suits to exclusive accessories, discover the brands redefining luxury.',
         publishDate: '2024-06-05',
         shelfType: 'glass',
         pages: 56
       },
-      
+
       // Metal shelf (bottom) - Archive
       {
         id: 'emerging-designers',
         title: 'EMERGING DESIGNERS',
         edition: 'Spring 2024',
-        coverImage: '/magazine/images/covers/emerging-designers.png',
+        coverImage: '',
         pdfUrl: '/magazine/pdf/emerging.pdf',
-        description: 'Spotlight on the next generation of Black fashion designers. Meet the visionaries shaping the future of the industry.',
+        description: 'Spotlight on the next generation of made-to-measure fashion designers. Meet the visionaries shaping the future of the industry.',
         publishDate: '2024-03-18',
         shelfType: 'metal',
         pages: 38
@@ -82,20 +82,20 @@ export class MagazineService {
         id: 'sustainable-fashion',
         title: 'SUSTAINABLE FASHION',
         edition: 'Winter 2023',
-        coverImage: '/magazine/images/covers/sustainable-fashion.png',
+        coverImage: '',
         pdfUrl: '/magazine/pdf/sustainable.pdf',
-        description: 'How Black designers are leading the charge in sustainable and ethical fashion. Innovation meets responsibility.',
+        description: 'How independent designers are leading the charge in sustainable and ethical fashion. Innovation meets responsibility.',
         publishDate: '2023-12-02',
         shelfType: 'metal',
         pages: 42
       },
       {
-        id: 'afrofuturism',
-        title: 'AFROFUTURISM',
+        id: 'future-of-fashion',
+        title: 'FUTURE OF FASHION',
         edition: 'Fall 2023',
-        coverImage: '/magazine/images/covers/afrofuturism.png',
-        pdfUrl: '/magazine/pdf/afrofuturism.pdf',
-        description: 'Where fashion meets the future. Explore the Afrofuturist movement through the lens of visionary designers.',
+        coverImage: '',
+        pdfUrl: '/magazine/pdf/future-of-fashion.pdf',
+        description: 'Where fashion meets the future. Explore the intersection of technology and craftsmanship through the lens of visionary designers.',
         publishDate: '2023-09-14',
         shelfType: 'metal',
         pages: 46

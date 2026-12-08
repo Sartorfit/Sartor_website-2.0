@@ -20,12 +20,12 @@ export class BrandService {
     try {
       // Use images from the member folder
       const mockImages = [
-        '/public/gallery/img/member/member1.jpg',
-        '/public/gallery/img/member/member2.jpg',
-        '/public/gallery/img/member/member3.jpg',
-        '/public/gallery/img/member/member4.jpg',
-        '/public/gallery/img/member/member5.jpg',
-        '/public/gallery/img/member/member6.jpg'
+        '/gallery/img/member/member-1.jpg',
+        '/gallery/img/member/member-2.jpg',
+        '/gallery/img/member/member-3.jpg',
+        '/gallery/img/member/member-4.jpg',
+        '/gallery/img/member/member-5.jpg',
+        '/gallery/img/member/member-6.jpg'
       ];
 
       this.cache.set('brandImages', mockImages);

@@ -15,16 +15,16 @@ export class AboutService {
   getAboutContent(): AboutContent {
     return {
       title: 'About SARTOR',
-      description: 'In this day and age What does skin color have to do with making great fashion? Nothing; yet for years, Black artists and designers have struggled to get eyes on their work, been passed over for opportunities, and made to feel like there isn\'t a spot for them at the table. Sartor is the global platform for style, founded in 2020 to bring trust to the fashion community. Sartor technology platform has integrated measurement applications to ensure our customers worry less about the right-fit and focus on the occasion. At sartor, we believe fashion shopping online should be stress-free, and enjoyable with apparel and accessories from the world\'s leading contemporary, avant-garde Black designer brands.',
+      description: 'What should fit have to do with great fashion? Everything. Yet for years, buying clothes online has meant guessing your size, hoping for the best, and shipping back what doesn\'t work. Sartor is the made-to-measure fashion platform, founded in 2020 to bring trust and precision to the fashion community. Our integrated measurement technology lets customers worry less about fit and focus on the occasion. At Sartor, we believe fashion shopping online should be stress-free and enjoyable, with garments made to your measurements by independent designers and tailors who take pride in their craft.',
       
       mission: {
         title: 'MISSION',
-        description: 'Our mission is to be the world\'s favorite destination for any tailor-made outfit. We give our designers the platform and support their needs to grow their business and thrive. We are selling convince and peace of mind that anytime you shop with us you wouldn\'t have to worry if your product would fit'
+        description: 'Our mission is to be the world\'s favorite destination for made-to-measure fashion. We give independent designers and tailors the platform, tools, and support they need to grow their businesses and thrive, from our smartphone measurement technology to a storefront that puts their craft in front of a global audience. We sell convenience and peace of mind: when you shop with us, you never have to wonder whether it will fit. Every order is cut to your measurements, made by a real maker, and built to be worn for years, not returned.'
       },
-      
+
       vision: {
         title: 'Vision',
-        description: '"Tailored and unique outfit in every wardrobe in the world"'
+        description: '"A tailored and unique outfit in every wardrobe in the world, where standard sizes are the exception, not the rule."'
       },
       
       model: {
@@ -39,21 +39,21 @@ export class AboutService {
       
       authenticity: {
         title: 'Authenticity Is Everything To Us',
-        description: 'We are the only ecommerce company that authenticates every single item we sell. We have a rigorous, brand-specific authentication process, overseen by experts, including luxury brand authenticators.',
+        description: 'Every designer and tailor on Sartor is vetted before their first listing goes live. We review craftsmanship, materials, and workshop practices so that every made-to-measure piece you order meets the standard we\'d want for ourselves. From the first sketch to the final stitch, you know who made your garment, where it was made, and what went into it. No mass production, no middlemen, no compromises.',
         image: '/gallery/img/6.png'
       },
       
       sustainability: {
         title: 'We\'re Making Luxury Sustainable',
-        description: 'Today Nearly 30% of E-commerce Purchases are returned, Return rates are Typically Higher in the fashion Industry often because fashion are the wrong size. these cost retailers millions of dollars in Extra Shipping and frustrated shoppers. with SartorGuide an Emerging as a solution for consumers to accurately measures their Body DIMENSIONS with photos taken from their smartphone, some of our branded partners have seen returns decline as much as 80%. with fewer returned Items to ship we\'ll even see less unwanted clothing end up in landfills'
+        description: 'Nearly 30% of e-commerce purchases are returned, and in fashion the rate is often higher, usually because the size is wrong. Those returns cost retailers millions in extra shipping and leave shoppers frustrated. With SartorGuide, our smartphone-based measurement solution, customers capture their body dimensions from a few photos, and our brand partners have seen returns drop by as much as 80%. Fewer returns means fewer shipments, less waste, and far less unwanted clothing ending up in landfills. Made-to-measure isn\'t just better fit. It\'s a fundamentally more sustainable way to make fashion.'
       },
       
       brands: {
         title: 'We\'re Building REAL BRANDS',
-        description: 'We\'re looking for talented, innovative thinkers eager to build a career at one of the fastest growing luxury businesses in the country.',
-        image: '/gallery/about/images/about-banner-4.png',
+        description: 'Behind every Sartor order is an independent brand with a name, a story, and a workshop. We\'re looking for talented, innovative designers, tailors, and thinkers eager to build a career and a label on one of the fastest-growing made-to-measure fashion platforms in the world.',
+        image: '/gallery/img/gallery1/gallery-1.jpg',
         buttonText: 'Learn more',
-        buttonLink: 'https://brands.sartor.io'
+        buttonLink: 'https://lolaguild.com'
       }
     };
   }

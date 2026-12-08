@@ -1,23 +1,120 @@
-.member-item {
-  height: 435px;
-  position: relative;
-  margin-bottom: 30px;
-  background-size: cover;
-  background-position: center;
-  transition: background-image 1s ease-in-out;
-  border: 1px solid #000;
-  border-radius: 5px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+@import '../../../assets/styles/base/variables';
+
+.brand-marquee-section {
+  .section-title {
+    text-align: center;
+    margin-bottom: 48px;
+
+    span {
+      color: $accent;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-size: 12px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: $font-playfair;
+      font-size: 40px;
+      font-weight: 700;
+      color: $white;
+      margin: 0;
+    }
+  }
 }
 
-.member-item {
-  height: 435px;
+/* Continuous marquee strip with soft edge fade. */
+.brand-marquee {
   position: relative;
-  margin-bottom: 30px;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+
+  &:hover .brand-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.brand-marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: brand-scroll 36s linear infinite;
+}
+
+@keyframes brand-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.brand-tile {
+  display: block;
+  flex: 0 0 auto;
+  width: 300px;
+  text-decoration: none;
+}
+
+.brand-card {
+  position: relative;
+  height: 380px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #222;
   background-size: cover;
   background-position: center;
-  transition: background-image 1s ease-in-out;
-  border: 1px solid #000;
-  border-radius: 5px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease;
+
+  .brand-tile:hover & {
+    transform: translateY(-6px);
+    border-color: rgba($accent, 0.55);
+  }
+}
+
+.brand-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0) 70%);
+}
+
+.brand-card-name {
+  font-family: $font-playfair;
+  font-size: 24px;
+  font-weight: 700;
+  color: $white;
+  margin: 0 0 6px;
+}
+
+.brand-card-tag {
+  color: $light-gray;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  display: block;
+}
+
+.brand-card-cta {
+  margin-top: 14px;
+  display: inline-block;
+  color: $white;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 2px solid $accent;
+  padding-bottom: 3px;
+  width: fit-content;
+}
+
+@media only screen and (max-width: 768px) {
+  .brand-marquee-section .section-title h2 { font-size: 30px; }
+  .brand-tile { width: 230px; }
+  .brand-card { height: 300px; }
 }

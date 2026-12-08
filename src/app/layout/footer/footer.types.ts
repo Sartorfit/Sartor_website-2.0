@@ -1,31 +1,27 @@
- 
-export interface FooterLink {
-  label: string;
-  url: string;
-  external?: boolean;
-}
-
-export interface SocialLink {
-  platform: 'instagram' | 'linkedin' | 'pinterest' | 'facebook';
-  url: string;
-  icon: string;
-}
-
 export interface FooterConfig {
   logo: {
     src: string;
     alt: string;
   };
+  tagline: string;
   socialLinks: SocialLink[];
-  usefulLinks: FooterLink[];
+  exploreLinks: FooterLink[];
+  companyLinks: FooterLink[];
   newsletter: {
     action: string;
     method: string;
   };
-  supportImages: {
-    src: string;
-    alt: string;
-    url?: string;
-  }[];
   copyright: string;
+}
+
+export interface SocialLink {
+  platform: string;
+  url: string;
+  icon: string;
+}
+
+export interface FooterLink {
+  label: string;
+  url: string;
+  external?: boolean;
 }

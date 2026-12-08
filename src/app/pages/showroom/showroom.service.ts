@@ -82,6 +82,52 @@ export class ShowroomService {
     if (image) image.shares++;
   }
 
+  /**
+   * Try to load looks from the Odoo catalog (published Sartor products).
+   * Returns true when the API yielded at least one look; on any failure or
+   * empty feed the caller keeps the bundled local gallery.
+   */
+  async refreshFromOdoo(apiBase: string): Promise<boolean> {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      const res = await fetch(`${apiBase}/lola365/api/sartor/showroom`, {
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!res.ok) return false;
+      const data = await res.json();
+      const looks = (data.looks || []) as any[];
+      if (!looks.length) return false;
+
+      this.images = looks.map(look => {
+        const brandName: string = look.brand?.name || 'Sartor';
+        const slug = (look.brand?.id || brandName.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+        return {
+          id: `odoo-${look.id}`,
+          url: look.image_url ? apiBase + look.image_url : '',
+          brandId: slug,
+          brandName,
+          brandSlug: slug,
+          collection: look.collection || undefined,
+          price: typeof look.price === 'number' ? look.price : undefined,
+          storeUrl: look.brand?.website_url || undefined,
+          instagram: look.brand?.instagram || undefined,
+          likes: this.randomCount(50, 500),
+          shares: this.randomCount(10, 200),
+          views: this.randomCount(100, 2000),
+        } as ShowroomImage;
+      }).filter(i => i.url);
+      return this.images.length > 0;
+    } catch {
+      return false;
+    }
+  }
+
+  private randomCount(min: number, max: number): number {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
   // This will be replaced with actual Azure fetch later
   async refreshFromAzure(): Promise<void> {
     // Future implementation

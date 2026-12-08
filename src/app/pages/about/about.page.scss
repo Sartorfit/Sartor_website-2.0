@@ -1,9 +1,28 @@
- 
+
 @import '../../../assets/styles/base/variables';
 
 .about-page {
   background-color: $dark-bg;
   min-height: 100vh;
+  color: $white;
+  padding-bottom: 60px;
+}
+
+/* Scroll-reveal — purely additive: elements are ALWAYS visible by default.
+   .is-visible only triggers a fade-up keyframe; without JS nothing is hidden. */
+@keyframes section-rise {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.reveal.is-visible {
+  animation: section-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered entrance for hero */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
 }
 
 /* Breadcrumb Section */
@@ -54,143 +73,256 @@
   }
 }
 
-/* About Banner Section */
-.about-banner-section {
-  padding: 80px 0;
-  
-  h2 {
+/* Hero */
+.about-hero {
+  padding: 70px 0 50px;
+  text-align: center;
+
+  .about-kicker {
     color: $accent;
-    font-size: 42px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    animation: hero-rise 0.7s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .about-title {
+    font-family: $font-playfair;
+    font-size: 52px;
     font-weight: 700;
-    margin: 40px 0 20px;
-    font-family: $font-playfair-bold;
+    letter-spacing: 0.5px;
+    margin: 0 0 24px;
+    animation: hero-rise 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  
-  p {
-    color: $white;
-    font-size: 16px;
-    line-height: 1.8;
-    max-width: 900px;
-    margin: 0 auto 30px;
-    font-family: $font-raleway;
-    
-    &.about-p {
-      max-width: 800px;
-      margin: 0 auto 20px;
-    }
-  }
-  
-  .model-image {
-    margin: 40px 0;
-    
-    img {
-      max-width: 100%;
-      border-radius: 10px;
-    }
-  }
-  
-  .banner-inner-section {
-    h2 {
-      font-size: 36px;
-      margin-top: 0;
-    }
-    
-    p {
-      font-style: italic;
-      max-width: 500px;
-    }
-  }
-  
-  .banner-inner-section-img {
-    img {
-      max-width: 100%;
-      border-radius: 10px;
-    }
+
+  .about-lede {
+    color: $light-gray;
+    font-size: 18px;
+    line-height: 1.85;
+    max-width: 860px;
+    margin: 0 auto;
+    animation: hero-rise 0.7s 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
-/* Luxury Section */
-.luxury-section {
-  padding: 60px 0 100px;
-  
-  .banner-inner-section {
+/* Mission & Vision cards */
+.about-values {
+  padding-bottom: 60px;
+
+  .value-card {
+    height: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 40px 36px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+
+    &:hover {
+      border-color: rgba($accent, 0.55);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba($accent, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .value-kicker {
+    color: $accent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .value-text {
+    color: $light-gray;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .value-quote {
+    font-family: $font-playfair;
+    font-style: italic;
+    font-size: 22px;
+    color: $white;
+  }
+}
+
+/* Model / technology */
+.about-model {
+  padding-bottom: 60px;
+
+  .model-media {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  .model-copy {
+    max-width: 860px;
+    margin: 0 auto;
+
     h2 {
+      font-family: $font-playfair;
       color: $accent;
       font-size: 36px;
       font-weight: 700;
-      margin-bottom: 30px;
+      margin: 0 0 24px;
+      text-align: center;
     }
-    
+
     p {
-      color: $white;
-      font-size: 18px;
-      line-height: 1.6;
-      font-style: italic;
-    }
-  }
-  
-  .banner-inner-section-img {
-    img {
-      max-width: 100%;
-      border-radius: 10px;
+      color: $light-gray;
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 0 0 20px;
     }
   }
 }
 
-/* Button Styles */
-.buttonicon010 {
-  margin-top: 30px;
-  
-  .btn-five {
-    color: $white;
-    padding: 12px 30px;
-    display: inline-block;
-    background: transparent;
-    border: 2px solid $accent;
-    font-size: 16px;
-    font-weight: 600;
-    transition: all 0.3s;
-    
+/* Alternating split rows (authenticity / careers) */
+.about-split {
+  padding-bottom: 60px;
+
+  .about-split-row {
+    align-items: center;
+  }
+
+  .about-split-media {
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+    img {
+      width: 100%;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  .about-split-copy {
+    margin: 0 24px;
+    padding: 36px 40px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: border-color 0.35s ease, transform 0.35s ease;
+
     &:hover {
-      background: $accent;
-      color: $white;
-      transform: translateY(-3px);
+      border-color: rgba($accent, 0.55);
+      transform: translateY(-4px);
     }
-    
-    span {
-      position: relative;
-      z-index: 2;
+
+    h2 {
+      font-family: $font-playfair;
+      color: $accent;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 20px;
     }
+
+    p {
+      color: $light-gray;
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 0 0 28px;
+    }
+  }
+}
+
+/* Sustainability */
+.about-sustain {
+  padding-bottom: 60px;
+  text-align: center;
+
+  h2 {
+    font-family: $font-playfair;
+    color: $accent;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 24px;
+  }
+
+  p {
+    color: $light-gray;
+    font-size: 17px;
+    line-height: 1.85;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+}
+
+/* CTA button */
+.about-cta-btn {
+  display: inline-block;
+  color: $white;
+  padding: 13px 34px;
+  background: transparent;
+  border: 2px solid $accent;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+
+  &:hover {
+    background: $accent;
+    color: $dark-bg;
+    transform: translateY(-3px);
   }
 }
 
 /* Responsive */
 @media only screen and (max-width: 991px) {
-  .about-banner-section {
-    h2 {
-      font-size: 36px;
-    }
-    
-    p {
-      padding: 0 20px !important;
-    }
-    
-    .banner-inner-section {
-      h2 {
-        padding-top: 40px !important;
-      }
-      
-      p {
-        padding: 0 20px !important;
-      }
-    }
+  .about-hero {
+    padding: 70px 0 50px;
+
+    .about-title { font-size: 40px; }
   }
-  
-  .luxury-section {
-    .banner-inner-section {
-      h2 {
-        padding-top: 40px !important;
-      }
+
+  .about-values {
+    padding-bottom: 60px;
+
+    .col-lg-6 + .col-lg-6 .value-card { margin-top: 20px; }
+  }
+
+  .about-model,
+  .about-split,
+  .about-sustain { padding-bottom: 60px; }
+
+  .about-split {
+    .about-split-copy {
+      padding: 30px 15px 0;
+    }
+
+    .about-split-row--reverse {
+      flex-direction: column-reverse;
+      display: flex;
     }
   }
 }
@@ -200,18 +332,14 @@
     text-align: left;
     margin-top: 15px;
   }
-  
-  .about-banner-section {
-    h2 {
-      font-size: 30px;
-    }
+
+  .about-hero {
+    .about-title { font-size: 32px; }
+    .about-lede { font-size: 16px; }
   }
-  
-  .luxury-section {
-    .banner-inner-section {
-      h2 {
-        font-size: 28px;
-      }
-    }
-  }
+
+  .about-model .model-copy h2,
+  .about-sustain h2 { font-size: 28px; }
+
+  .about-split .about-split-copy h2 { font-size: 26px; }
 }

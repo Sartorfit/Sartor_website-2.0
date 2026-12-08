@@ -5,7 +5,7 @@ export class ServicesComponent extends BaseComponent {
     {
       icon: '/gallery/img/icon3.png',
       title: 'FIND STYLE FOR YOUR LIFE',
-      description: 'Shop the biggest brands you know and love. Discover Black independent brands in fashion. Whatever you\'re into, find the item and the Designers for you on Sartor.'
+      description: 'Shop independent designers and tailors you\'ll love. Every piece is made to your measurements. Whatever your style, find the designers and garments made for you on Sartor.'
     },
     {
       icon: '/gallery/img/icon1.png',

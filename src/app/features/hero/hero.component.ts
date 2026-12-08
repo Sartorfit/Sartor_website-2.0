@@ -12,13 +12,13 @@ export class HeroComponent extends BaseComponent {
           <div class="col-lg-8">
             <div class="hs-text">
               <span>
-                <h1>BLK-AFRO inspired fashion</h1>
+                <h1>Made-to-Measure Fashion, Built Around You</h1>
               </span>
-              <p>Shop high-end fashion brands from designers on the rise</p>
+              <p>American-inspired independent brands, tailored to your exact measurements</p>
             </div>
             <div class="button-wrapper">
               <div class="buttonicon0">
-                <a href="./showroom.php" class="btn btn-three"><span>SHOWROOM</span></a>
+                <a href="/showroom" class="btn btn-three"><span>SHOWROOM</span></a>
               </div>
             </div>
           </div>

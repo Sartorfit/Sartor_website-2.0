@@ -18,13 +18,14 @@ export class FooterService {
         src: '/gallery/img/logo.png',
         alt: 'Sartor Logo'
       },
+      tagline: 'Made-to-measure fashion, built around you.',
       socialLinks: this.getSocialLinks(),
-      usefulLinks: this.getUsefulLinks(),
+      exploreLinks: this.getExploreLinks(),
+      companyLinks: this.getCompanyLinks(),
       newsletter: {
         action: '/admin/actions/customersub.php',
         method: 'POST'
       },
-      supportImages: this.getSupportImages(),
       copyright: 'Copyright © 2019, All Right Reserved sartor'
     };
   }
@@ -49,27 +50,21 @@ export class FooterService {
     ];
   }
 
-  private getUsefulLinks(): FooterLink[] {
+  private getExploreLinks(): FooterLink[] {
     return [
       { label: 'Home', url: './index' },
       { label: 'About us', url: './aboutus' },
       { label: 'ShowRoom', url: './showroom' },
       { label: 'Magazine', url: 'https://sartor.io/magazine/index.php', external: true },
-      { label: 'Download', url: './install' },
-      { label: 'Brands', url: 'https://brands.sartor.io', external: true },
-      { label: 'SartorGuide AI', url: 'https://ai.sartorfit.com/', external: true },
-      { label: 'Career', url: 'https://career.sartorfit.com/', external: true },
-      { label: 'Contact', url: './contact' },
-      { label: 'Return Policy & FAQ', url: 'https://policy.sartor.io/', external: true }
+      { label: 'Download', url: './install' }
     ];
   }
 
-  private getSupportImages(): { src: string; alt: string; url?: string }[] {
+  private getCompanyLinks(): FooterLink[] {
     return [
-      {
-        src: 'https://sartor.io/gallery/img/afrotech.png',
-        alt: 'AfroTech'
-      }
+      { label: 'The Guild', url: 'https://lolaguild.com', external: true },
+      { label: 'SartorGuide AI', url: 'https://ai.sartorfit.com/', external: true },
+      { label: 'Return Policy & FAQ', url: './faq' }
     ];
   }
 }

@@ -10,12 +10,12 @@ export class AboutComponent extends BaseComponent {
     this.joinBtn = new ButtonComponent({
       text: 'Join Sartor family',
       type: 'three',
-      link: 'https://brands.sartor.io/'
+      link: 'https://lolaguild.com/'
     });
     this.readMoreBtn = new ButtonComponent({
       text: 'READ MORE',
       type: 'three',
-      link: './aboutus.php'
+      link: '/about'
     });
   }
 
@@ -27,16 +27,15 @@ export class AboutComponent extends BaseComponent {
           <div class="col-lg-10 m-auto">
             <div class="as-text">
               <div class="ctc-text">
-                <h2>Discover Authentic Black Fashion and Cultural Inspiration with Sartor</h2>
+                <h2>Made-to-Measure Fashion, Built Around You</h2>
                 <p class="f-para">
-                  Welcome to Sartor, your gateway to a vibrant world of authentic Black fashion and cultural inspiration. 
-                  Immerse yourself in the richness of Afro heritage as you explore a diverse range of fashion styles, patterns,
-                  and designs meticulously curated from talented designers across the world. At Sartor, we celebrate the artistry 
-                  and craftsmanship of Black fashion, bringing you unique and exclusive pieces that embody the essence of
-                  Black's diverse cultures and traditions. Whether you're seeking contemporary Black fashion or timeless classics, 
-                  our platform connects you with a community of designers who are passionate about sharing their stories
-                  through their creations. Join us on this exciting journey of self-expression, empowerment, and cultural 
-                  appreciation, as we redefine the global fashion landscape one stitch at a time.
+                  Welcome to Sartor, the made-to-measure fashion platform. We connect you with independent
+                  designers and tailors who craft garments to your exact measurements. No guesswork, no
+                  standard sizes, no compromises. Our smartphone-based body measurement technology captures
+                  your dimensions with precision, so every piece you order is cut for you and you alone.
+                  Whether you're looking for a bespoke suit, a custom dress, or everyday essentials made to
+                  fit, Sartor brings the atelier experience online. Join us as we make personal, deliberate,
+                  perfectly fitting fashion accessible to everyone, one stitch at a time.
                 </p>
                 <div class="button-wrapper1">
                   <div class="buttonicon">
@@ -64,9 +63,12 @@ export class AboutComponent extends BaseComponent {
                 <h2>Our Story</h2>
               </div>
               <p class="f-para">
-                In this day and age What does skin color have to do with making great fashion? Nothing; 
-                yet for years, Black artists and designers have struggled to get eyes on their work, 
-                been passed over for opportunities, and made to feel like there isn't a spot for them at the table....
+                Great fashion shouldn't come in fixed sizes. Sartor started with a simple idea:
+                independent brands and makers deserve a modern atelier, and you deserve clothes cut
+                for your body, not a mannequin's. Our smartphone measurement technology turns a few
+                photos into a precise fit profile, so every brand on Sartor can make each piece to
+                order, to your measurements. Classic American style, crafted on demand, delivered
+                to your door.
               </p>
               <div class="buttonic" style="margin-top: 20px;">
                 ${this.readMoreBtn.render().outerHTML}

@@ -1,0 +1,652 @@
+@use 'sass:color';
+@import '../../../../assets/styles/base/variables';
+
+.magazine-issue-page {
+  background-color: $dark-bg;
+  min-height: 100vh;
+  color: $white;
+  padding-bottom: 80px;
+}
+
+/* Loading / Error states */
+.reader-loading,
+.reader-error {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 20px;
+
+  h1 {
+    font-family: $font-playfair;
+    font-size: 32px;
+    margin: 0 0 8px;
+  }
+
+  p { color: $light-gray; }
+
+  a {
+    color: $accent;
+    text-decoration: none;
+    margin-top: 12px;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.reader-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: $accent;
+  border-radius: 50%;
+  animation: reader-spin 0.9s linear infinite;
+}
+
+@keyframes reader-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Reader layout */
+.reader {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Masthead — matches .masthead in HTML */
+.masthead {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 60px;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+
+  .masthead-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+  }
+
+  .masthead-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.85) 100%);
+    z-index: 1;
+  }
+
+  .masthead-copy {
+    position: relative;
+    padding: 50px 40px;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .masthead-kicker {
+    color: $accent;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .masthead-title {
+    font-family: $font-playfair;
+    font-size: 52px;
+    margin: 0 0 12px;
+    line-height: 1.05;
+  }
+
+  .masthead-tagline {
+    color: $white;
+    font-size: 19px;
+    margin: 0 0 10px;
+    font-family: $font-playfair;
+    font-style: italic;
+  }
+
+  .masthead-standfirst {
+    color: $light-gray;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 560px;
+  }
+}
+
+/* Generic sections */
+.sec {
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sec-kicker {
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.sec-title {
+  font-family: $font-playfair;
+  font-size: 32px;
+  margin: 0 0 20px;
+}
+
+.sec-body {
+  color: $light-gray;
+  line-height: 1.8;
+  font-size: 16px;
+
+  p { margin: 0 0 16px; }
+}
+
+/* Quote section */
+.sec-quote {
+  text-align: center;
+  padding: 60px 20px;
+
+  blockquote {
+    margin: 0;
+    padding: 0;
+
+    p {
+      font-family: $font-playfair;
+      font-size: 30px;
+      line-height: 1.35;
+      margin: 0 0 20px;
+      color: $white;
+      font-style: italic;
+
+      &::before { content: '\201C'; }
+      &::after  { content: '\201D'; }
+    }
+
+    cite {
+      color: $accent;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 13px;
+    }
+  }
+}
+
+/* Hero section */
+.sec-hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 -20px 60px;
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, transparent 70%);
+  }
+
+  .hero-copy {
+    position: relative;
+    padding: 60px 40px;
+    max-width: 560px;
+    z-index: 2;
+  }
+
+  .hero-kicker {
+    color: $accent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: $font-playfair;
+    font-size: 42px;
+    margin: 0 0 16px;
+    line-height: 1.1;
+  }
+
+  .hero-body {
+    color: $light-gray;
+    line-height: 1.8;
+  }
+}
+
+/* Gallery */
+.sec-gallery {
+  .gallery-strip {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .gallery-item {
+    flex: 0 0 280px;
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+}
+
+/* Video */
+.sec-video {
+  .video-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+
+    video {
+      width: 100%;
+      display: block;
+    }
+  }
+}
+
+/* Product spotlight */
+.sec-products {
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .product-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+
+    .product-image {
+      aspect-ratio: 3 / 4;
+      background-size: cover;
+      background-position: center;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background-color: #222;
+    }
+
+    .product-brand {
+      color: $accent;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 0 0 4px;
+    }
+
+    .product-name {
+      color: $white;
+      font-size: 15px;
+      margin: 0 0 4px;
+    }
+
+    .product-price {
+      color: $light-gray;
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+}
+
+/* Brand profile */
+.sec-brand {
+  .brand-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px;
+    margin-top: 20px;
+  }
+
+  .brand-head {
+    margin-bottom: 16px;
+
+    .brand-name {
+      font-family: $font-playfair;
+      font-size: 26px;
+      margin: 0 0 6px;
+    }
+
+    .brand-loc {
+      color: $light-gray;
+      font-size: 13px;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .brand-tagline {
+    color: $accent;
+    font-style: italic;
+    font-family: $font-playfair;
+    margin: 0 0 20px;
+  }
+
+  .brand-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .brand-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .brand-visit {
+    color: $accent;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  .brand-count {
+    color: $light-gray;
+    font-size: 13px;
+  }
+}
+
+/* ---------------------- */
+/* Flipbook — two-page spread, sheets turn across the spine */
+/* ---------------------- */
+.sec-flipbook {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.flipbook {
+  margin: 30px auto 0;
+  max-width: 860px;
+}
+
+.flipbook-stage {
+  width: 100%;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.flipbook-spread {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;   /* two portrait pages side by side */
+  perspective: 2200px;
+  cursor: pointer;
+}
+
+/* The static pages visible under the top sheet on each side */
+.spread-under {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+}
+
+.spread-left  { left: 0;  border-radius: 12px 2px 2px 12px; }
+.spread-right { right: 0; border-radius: 2px 12px 12px 2px; }
+
+/* Blank endpaper shown on the left before the first turn */
+.under-blank {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+}
+
+/* Each sheet occupies the right half and turns left across the spine */
+.flip-sheet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.2, 1);
+
+  &.is-flipped {
+    transform: rotateY(-180deg);
+  }
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+}
+
+.flip-front {
+  border-radius: 2px 12px 12px 2px;
+
+  /* spine shading on the left edge */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, transparent 8%);
+    pointer-events: none;
+  }
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  border-radius: 12px 2px 2px 12px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.35) 0%, transparent 8%);
+    pointer-events: none;
+  }
+}
+
+.flip-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: $accent;
+  font-family: $font-playfair;
+  font-size: 32px;
+  font-style: italic;
+  background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+}
+
+.book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 45%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 100%);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Controls */
+.flipbook-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.flip-btn {
+  background: transparent;
+  border: 1px solid $accent;
+  color: $accent;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover:not(:disabled) {
+    background: $accent;
+    color: $dark-bg;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+}
+
+.flipbook-hint {
+  margin-top: 14px;
+  color: $light-gray;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.flip-counter {
+  color: $light-gray;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  min-width: 100px;
+
+  .flip-current {
+    color: $accent;
+    font-weight: 700;
+  }
+}
+
+/* Colophon — matches .colophon in HTML */
+.colophon {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 80px;
+  padding-top: 32px;
+  text-align: center;
+  color: $light-gray;
+  font-size: 13px;
+
+  .colophon-edition {
+    color: $accent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .colophon-brand {
+    color: $white;
+    font-family: $font-playfair;
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .colophon-back {
+    color: $accent;
+    text-decoration: none;
+    font-size: 14px;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reader { padding: 24px 16px; }
+
+  .masthead {
+    min-height: 320px;
+
+    .masthead-copy { padding: 30px 24px; }
+    .masthead-title { font-size: 34px; }
+    .masthead-tagline { font-size: 16px; }
+    .masthead-standfirst { font-size: 14px; }
+  }
+
+  .sec-hero {
+    min-height: 320px;
+
+    .hero-copy { padding: 40px 24px; }
+    .hero-title { font-size: 30px; }
+  }
+
+  .sec-quote blockquote p { font-size: 22px; }
+
+  .flipbook-controls { gap: 14px; }
+  .flip-btn { width: 38px; height: 38px; font-size: 16px; }
+  .flip-counter { min-width: 80px; font-size: 12px; }
+}

@@ -1,1 +1,44 @@
- 
+@import '../../../assets/styles/base/variables';
+
+/* Home page — Playfair headings + scroll-reveal, matching the about page. */
+
+.home-page {
+  background-color: $dark-bg;
+  color: $white;
+
+  /* Headings use the same serif face as the about page */
+  .section-title h2,
+  .hero-content h1,
+  .hero-text h1,
+  .cta-text h2,
+  h1,
+  h2 {
+    font-family: $font-playfair;
+  }
+
+  .section-title span {
+    font-family: $font-raleway;
+  }
+}
+
+/* Scroll-reveal — purely additive: elements are ALWAYS visible by default.
+   .is-visible only triggers a fade-up keyframe; without JS nothing is hidden. */
+@keyframes section-rise {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.home-page .reveal.is-visible {
+  animation: section-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered entrance for the hero */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.home-page .hero-section .hero-content,
+.home-page .hero-section .hero-text {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
